@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Valentine ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #3b0a0a, #000);
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+.page{display:none; padding:40px 20px;}
+.active{display:block;}
+
+h1{
+  color:#ff4d6d;
+  text-shadow:0 0 20px #ff4d6d;
+}
+
+button{
+  background:#ff4d6d;
+  border:none;
+  padding:12px 25px;
+  border-radius:25px;
+  color:white;
+  font-size:16px;
+  margin:10px;
+  cursor:pointer;
+  box-shadow:0 0 15px #ff4d6d;
+}
+
+.card{
+  background:white;
+  color:black;
+  padding:20px;
+  border-radius:15px;
+  max-width:340px;
+  margin:20px auto;
+}
+
+img{
+  width:130px;
+  border-radius:10px;
+  margin:10px;
+}
+
+.fade{animation:fade 1s;}
+@keyframes fade{
+  from{opacity:0; transform:translateY(20px)}
+  to{opacity:1; transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music -->
+<audio id="bgMusic" loop>
+  <source src="https://files.catbox.moe/2zzby3.mp3" type="audio/mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active fade" id="p1">
+  <h1>Hey You ❤️</h1>
+  <p>I have something special for you...</p>
+  <button onclick="startSite()">Tap Here</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page fade" id="p2">
+  <h1>Will You Be My Valentine? 💖</h1>
+  <button onclick="yesClicked()">YES 💕</button>
+  <button id="noBtn" ontouchstart="moveNo()" onmouseover="moveNo()">NO 😜</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page fade" id="p3">
+  <h1>Yayyyy ❤️🥰</h1>
+  <button onclick="nextPage(4)">Next</button>
+</div>
+
+<!-- PAGE 4 LETTER -->
+<div class="page fade" id="p4">
+  <div class="card">
+    <h3>A Letter For You 💌</h3>
+    <p>
+      I don’t know when you became this important to me…<br><br>
+      but somewhere along the way, you became my comfort, my happiness, and my safe place.<br><br>
+
+      Your smile can fix my worst days,<br>
+      your voice can calm my storms,<br>
+      and your presence alone makes everything feel right.<br><br>
+
+      You are not just someone I love…<br>
+      you are someone I truly value, respect, and care about deeply.<br><br>
+
+      No matter where life takes us,<br>
+      I just want you to know that having you in my life is one of the best things that ever happened to me.<br><br>
+
+      You mean more to me than words can ever explain. ❤️
+    </p>
+  </div>
+  <button onclick="nextPage(5)">Memories</button>
+</div>
+
+<!-- PAGE 5 MEMORIES -->
+<div class="page fade" id="p5">
+  <h1>Our Memories 📸</h1>
+
+  <img src="https://files.catbox.moe/siqn25.webp">
+  <img src="https://files.catbox.moe/zyvhp7.jpg">
+  <img src="https://files.catbox.moe/wbujzm.jpg">
+  <img src="https://files.catbox.moe/us0i8t.jpg">
+
+  <br>
+  <button onclick="nextPage(6)">One Last Thing</button>
+</div>
+
+<!-- PAGE 6 PROMISES -->
+<div class="page fade" id="p6">
+  <h1>My Promises To You ❤️</h1>
+  <div class="card">
+    <p>
+      • I promise to stand by your side, no matter what.<br><br>
+      • I promise to listen to you, even when words are hard to say.<br><br>
+      • I promise to respect you and your dreams.<br><br>
+      • I promise to make you smile whenever I can.<br><br>
+      • I promise to choose you, today and always.<br><br>
+      • And most importantly… I promise to never stop loving you. 💕<br><br><br>
+
+      If I have a best friend in my life, it’s you.<br><br>
+      I love you more than anyone in this world.<br><br>
+      I honestly don’t even know how to explain what I feel for you… but it’s real, and it’s from my heart. ❤️<br><br><br>
+
+      <strong>Will you stay with me forever? 💍</strong>
+    </p>
+
+    <br>
+    <button onclick="finalYes()">YES 💖</button>
+    <button id="finalNo" ontouchstart="moveFinalNo()" onmouseover="moveFinalNo()">NO 😜</button>
+
+    <p id="finalMsg" style="margin-top:20px; display:none; color:#ff4d6d; font-weight:bold;">
+      You just made me the happiest person alive ❤️🥹
+    </p>
+  </div>
+</div>
+
+<script>
+function startSite(){
+  document.getElementById("bgMusic").play();
+  nextPage(2);
+}
+
+function nextPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+}
+
+function yesClicked(){
+  nextPage(3);
+}
+
+function moveNo(){
+  var btn=document.getElementById("noBtn");
+  var x=Math.random()*(window.innerWidth-100);
+  var y=Math.random()*(window.innerHeight-100);
+  btn.style.position="absolute";
+  btn.style.left=x+"px";
+  btn.style.top=y+"px";
+}
+
+function finalYes(){
+  document.getElementById("finalMsg").style.display="block";
+}
+
+function moveFinalNo(){
+  var btn=document.getElementById("finalNo");
+  var x=Math.random()*200-100;
+  var y=Math.random()*100-50;
+  btn.style.position="relative";
+  btn.style.left=x+"px";
+  btn.style.top=y+"px";
+}
+</script>
+
+</body>
+  </html>
